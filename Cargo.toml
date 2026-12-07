@@ -1,0 +1,30 @@
+[package]
+name = "sendfeather-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["Tolga Can Günel"]
+description = "Sendfeather mail transport and API client for Laravel Rust."
+homepage = "https://sendfeather.com"
+repository = "https://github.com/tcgunel/sendfeather-laravel-rust"
+documentation = "https://docs.rs/sendfeather-laravel"
+readme = "README.md"
+license = "MIT"
+keywords = ["laravel", "sendfeather", "email", "mail", "transport"]
+categories = ["email", "web-programming", "api-bindings"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[dependencies]
+# Laravel Rust is pre-1.0: every minor release may break its API, so the
+# range stops before the next one and is widened only after testing it.
+laravel = { package = "laravel-rust", version = ">=0.2, <0.3", default-features = false }
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "mail"
+path = "examples/mail.rs"
