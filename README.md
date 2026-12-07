@@ -5,12 +5,11 @@ Mail transport and API client for [Sendfeather](https://sendfeather.com) on
 [`sendfeather/laravel`](https://github.com/tcgunel/sendfeather-laravel) PHP package and reads the
 same environment variables, so an application moving from PHP keeps its `.env`.
 
-## Do you need this?
+## Why the HTTP API
 
-Often not. Laravel Rust's SMTP mailer works against the Sendfeather SMTP gateway with no extra
-crate.
-
-Reach for this driver when you want the HTTP API instead:
+Laravel Rust 0.2 ships Resend, SES, log and failover mailers, but no SMTP mailer, so this driver is
+the direct way to send through Sendfeather. (A community SMTP transport pointed at
+`smtp.sendfeather.com` also works.) The HTTP API has advantages of its own:
 
 - One HTTPS round trip rather than an SMTP conversation, which is noticeable when a send blocks a request.
 - It works where outbound 587/465/2525 is blocked, which is most PaaS hosts.
@@ -116,8 +115,7 @@ if let Some(api) = error.chain().find_map(|source| source.downcast_ref::<sendfea
 
 - Sendfeather takes one reply-to address, so only the first is sent.
 - Inline images (`Message::embed`) aren't supported by the HTTP API yet. Such an email fails
-  before anything is sent; attach the image with `attach`, link a hosted image, or send that
-  email through the SMTP mailer.
+  before anything is sent; attach the image with `attach` or link a hosted image instead.
 
 ## Testing
 

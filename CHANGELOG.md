@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- The README no longer says Laravel Rust has an SMTP mailer of its own: 0.2 ships Resend, SES,
+  log and failover. The inline-image error no longer suggests an `smtp` mailer either.
+
 ## 0.1.0
 
 - The `sendfeather` mail driver for Laravel Rust 0.2, sending through `POST /api/emails`:

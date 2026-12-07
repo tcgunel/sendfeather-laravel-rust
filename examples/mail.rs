@@ -15,7 +15,9 @@ use sendfeather_laravel::SendfeatherServiceProvider;
 
 #[tokio::main]
 async fn main() -> laravel::Result<()> {
-    let recipient = std::env::args().nth(1).unwrap_or_else(|| "someone@example.com".to_owned());
+    let recipient = std::env::args()
+        .nth(1)
+        .unwrap_or_else(|| "someone@example.com".to_owned());
 
     let app = Application::configure()
         .with_providers(|providers| {

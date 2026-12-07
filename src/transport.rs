@@ -103,7 +103,7 @@ pub async fn payload(email: &Email) -> laravel::Result<Value> {
             if attachment.content_id().is_some() {
                 return Err(laravel::Error::msg(format!(
                     "Sendfeather's HTTP API can't send the inline image `{}` yet; attach it with `attach` instead of \
-                     `embed`, link a hosted image, or send this email through the `smtp` mailer",
+                     `embed`, or link a hosted image",
                     attachment.file_name(),
                 )));
             }
